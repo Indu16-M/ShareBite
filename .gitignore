@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+venv/
+.env
+*.egg-info/
+.pytest_cache/
+.coverage
+
+# Node
+node_modules/
+web/dist/
+*.log
+
+# Flutter
+android/.dart_tool/
+android/build/
+sharebite_app/.dart_tool/
+sharebite_app/build/
+sharebite_app/.flutter-plugins
+sharebite_app/.flutter-plugins-dependencies
+sharebite_app/pubspec.lock
+
+# Database
+*.db
+*.sqlite3
+
+# Uploads
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# Test reports
+tests/reports/*.html
+tests/reports/screenshots/
+
+# IDE
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Secrets
+*.pem
+*.key
