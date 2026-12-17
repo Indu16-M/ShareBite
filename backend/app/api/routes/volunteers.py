@@ -45,7 +45,11 @@ def get_volunteer_profile(
 ):
     vol = db.query(Volunteer).filter(Volunteer.user_id == current_user.id).first()
     if not vol:
-        raise HTTPException(status_code=404, detail="Volunteer profile not found")
+        # Auto-create
+        vol = Volunteer(user_id=current_user.id, is_available=True, total_deliveries=0)
+        db.add(vol)
+        db.commit()
+        db.refresh(vol)
     return vol
 
 
@@ -72,7 +76,12 @@ def get_tasks(
 ):
     vol = db.query(Volunteer).filter(Volunteer.user_id == current_user.id).first()
     if not vol:
-        raise HTTPException(status_code=404, detail="Volunteer profile not found")
+        # Auto-create volunteer profile if missing
+        vol = Volunteer(user_id=current_user.id, is_available=True, total_deliveries=0)
+        db.add(vol)
+        db.commit()
+        db.refresh(vol)
+        return []  # No assignments yet
     assignments = (
         db.query(PickupAssignment)
         .options(

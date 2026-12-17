@@ -6,6 +6,7 @@ import '../../providers/requests_provider.dart';
 import '../../providers/auth_provider.dart';
 import '../../utils/constants.dart';
 import 'create_donation_screen.dart';
+import 'donation_tracking_screen.dart';
 
 class DonorDashboardScreen extends ConsumerStatefulWidget {
   const DonorDashboardScreen({super.key});
@@ -211,7 +212,37 @@ class _DonorDashboardScreenState extends ConsumerState<DonorDashboardScreen> {
             maxLines: 1, overflow: TextOverflow.ellipsis),
         subtitle: Text('${d.quantity} ${d.quantityUnit}',
             style: const TextStyle(color: Colors.grey, fontSize: 12)),
-        trailing: _statusChip(d.status),
+        trailing: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            _statusChip(d.status),
+            const SizedBox(width: 6),
+            GestureDetector(
+              onTap: () => Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => DonationTrackingScreen(
+                    donationId: d.id,
+                    donationTitle: d.title,
+                  ),
+                ),
+              ),
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                decoration: BoxDecoration(
+                  color: Colors.blue.shade50,
+                  borderRadius: BorderRadius.circular(8),
+                  border: Border.all(color: Colors.blue.shade200),
+                ),
+                child: const Text('Track',
+                    style: TextStyle(
+                        color: Colors.blue,
+                        fontSize: 11,
+                        fontWeight: FontWeight.w600)),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

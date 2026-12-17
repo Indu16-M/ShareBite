@@ -19,6 +19,7 @@ import ContactPage        from './pages/public/ContactPage'
 import DonorDashboard     from './pages/donor/DonorDashboard'
 import CreateDonation     from './pages/donor/CreateDonation'
 import MyDonations        from './pages/donor/MyDonations'
+import DonationTracking   from './pages/donor/DonationTracking'
 import IncomingRequests   from './pages/donor/IncomingRequests'
 
 // ── Recipient ─────────────────────────────────────────────────────────────────
@@ -115,6 +116,8 @@ export default function App() {
         element={<PrivateRoute roles={['donor','ngo']}><CreateDonation /></PrivateRoute>} />
       <Route path="/dashboard/donor/donations"
         element={<PrivateRoute roles={['donor']}><MyDonations /></PrivateRoute>} />
+      <Route path="/dashboard/donor/donations/:id/track"
+        element={<PrivateRoute roles={['donor']}><DonationTracking /></PrivateRoute>} />
       <Route path="/dashboard/donor/requests"
         element={<PrivateRoute roles={['donor']}><IncomingRequests /></PrivateRoute>} />
 

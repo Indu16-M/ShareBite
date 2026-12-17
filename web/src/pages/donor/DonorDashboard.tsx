@@ -93,7 +93,15 @@ export default function DonorDashboard() {
                         {formatDistanceToNow(new Date(d.created_at), { addSuffix: true })}
                       </p>
                     </div>
-                    <DonationStatusBadge status={d.status} />
+                    <div className="flex items-center gap-2 ml-2">
+                      <DonationStatusBadge status={d.status} />
+                      <Link
+                        to={`/dashboard/donor/donations/${d.id}/track`}
+                        className="text-xs px-2 py-1 rounded bg-blue-50 text-blue-600 font-medium hover:bg-blue-100 transition-colors"
+                      >
+                        Track
+                      </Link>
+                    </div>
                   </div>
                 ))}
               </div>

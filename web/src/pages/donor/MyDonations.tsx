@@ -121,6 +121,12 @@ export default function MyDonations() {
                             >
                               View
                             </Link>
+                            <Link
+                              to={`/dashboard/donor/donations/${d.id}/track`}
+                              className="text-xs px-2 py-1 rounded bg-blue-50 text-blue-600 font-medium hover:bg-blue-100 transition-colors"
+                            >
+                              Track
+                            </Link>
                             {d.status === 'available' && (
                               <button
                                 onClick={() => handleCancel(d.id)}

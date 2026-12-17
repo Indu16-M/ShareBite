@@ -1,0 +1,21 @@
+{
+  "name": "sharebite-appium-tests",
+  "version": "1.0.0",
+  "description": "ShareBite Android Appium E2E Tests",
+  "scripts": {
+    "test": "mocha tests/**/*.js --timeout 120000 --reporter mochawesome --reporter-options reportDir=reports,reportFilename=appium-report",
+    "test:auth": "mocha tests/auth-tests.js --timeout 120000",
+    "test:all": "mocha tests/**/*.js --timeout 120000 --reporter mochawesome",
+    "report": "node utils/excel-reporter.js"
+  },
+  "dependencies": {
+    "webdriverio": "^8.36.1",
+    "@wdio/appium-service": "^8.36.1",
+    "appium": "^2.5.4",
+    "mocha": "^10.4.0",
+    "mochawesome": "^7.1.3",
+    "exceljs": "^4.4.0",
+    "chai": "^5.1.1",
+    "dotenv": "^16.4.5"
+  }
+}

@@ -13,7 +13,7 @@ from app.ai.recommendation_engine import (
     RecipientData,
     score_donation_for_recipient,
     rank_donations_for_recipient,
-    _haversine_distance,
+    haversine_distance as _haversine_distance,
     _location_score,
     _category_score,
     _quantity_score,
