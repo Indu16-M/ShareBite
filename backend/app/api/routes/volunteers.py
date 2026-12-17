@@ -69,6 +69,24 @@ def update_volunteer_profile(
     return vol
 
 
+@router.put("/location")
+def update_location(
+    lat: float,
+    lng: float,
+    current_user: User = Depends(require_role(UserRole.volunteer)),
+    db: Session = Depends(get_db),
+):
+    """Volunteer sends their current GPS location."""
+    vol = db.query(Volunteer).filter(Volunteer.user_id == current_user.id).first()
+    if not vol:
+        vol = Volunteer(user_id=current_user.id, is_available=True, total_deliveries=0)
+        db.add(vol)
+    vol.current_lat = lat
+    vol.current_lng = lng
+    db.commit()
+    return {"message": "Location updated", "lat": lat, "lng": lng}
+
+
 @router.get("/tasks", response_model=list)
 def get_tasks(
     current_user: User = Depends(require_role(UserRole.volunteer)),
