@@ -47,6 +47,7 @@ import AdminAuditLogs     from './pages/admin/AdminAuditLogs'
 // ── Shared ────────────────────────────────────────────────────────────────────
 import NotificationsPage  from './pages/NotificationsPage'
 import ProfilePage        from './pages/ProfilePage'
+import ChatPage           from './pages/ChatPage'
 
 // ── Route guards ──────────────────────────────────────────────────────────────
 function PrivateRoute({
@@ -166,6 +167,10 @@ export default function App() {
         element={<PrivateRoute><NotificationsPage /></PrivateRoute>} />
       <Route path="/profile"
         element={<PrivateRoute><ProfilePage /></PrivateRoute>} />
+      <Route path="/chat"
+        element={<PrivateRoute><ChatPage /></PrivateRoute>} />
+      <Route path="/chat/:roomId"
+        element={<PrivateRoute><ChatPage /></PrivateRoute>} />
 
       {/* ── Fallback ── */}
       <Route path="*" element={<Navigate to="/" replace />} />

@@ -4,7 +4,7 @@ import { useAuth } from '../../context/AuthContext'
 import {
   LayoutDashboard, PlusCircle, List, Bell, User,
   LogOut, Menu, X, ChevronRight, Package, Users,
-  BarChart2, Shield, Truck, Building2, Settings,
+  BarChart2, Shield, Truck, Building2, Settings, MessageCircle,
 } from 'lucide-react'
 import { clsx } from 'clsx'
 
@@ -19,17 +19,19 @@ const DONOR_NAV: NavItem[] = [
   { label: 'Create Donation',  path: '/dashboard/donor/create',    icon: <PlusCircle size={18} /> },
   { label: 'My Donations',     path: '/dashboard/donor/donations', icon: <Package size={18} /> },
   { label: 'Requests',         path: '/dashboard/donor/requests',  icon: <List size={18} /> },
+  { label: 'Messages',         path: '/chat',                      icon: <MessageCircle size={18} /> },
   { label: 'Notifications',    path: '/notifications',             icon: <Bell size={18} /> },
   { label: 'Profile',          path: '/profile',                   icon: <User size={18} /> },
 ]
 
 const RECIPIENT_NAV: NavItem[] = [
-  { label: 'Dashboard',        path: '/dashboard/recipient',                      icon: <LayoutDashboard size={18} /> },
-  { label: 'Browse Food',      path: '/food',                                     icon: <Package size={18} /> },
-  { label: 'AI Recommendations', path: '/dashboard/recipient/recommendations',   icon: <BarChart2 size={18} /> },
-  { label: 'My Requests',      path: '/dashboard/recipient/requests',             icon: <List size={18} /> },
-  { label: 'Notifications',    path: '/notifications',                            icon: <Bell size={18} /> },
-  { label: 'Profile',          path: '/profile',                                  icon: <User size={18} /> },
+  { label: 'Dashboard',          path: '/dashboard/recipient',                      icon: <LayoutDashboard size={18} /> },
+  { label: 'Browse Food',        path: '/food',                                     icon: <Package size={18} /> },
+  { label: 'AI Recommendations', path: '/dashboard/recipient/recommendations',      icon: <BarChart2 size={18} /> },
+  { label: 'My Requests',        path: '/dashboard/recipient/requests',             icon: <List size={18} /> },
+  { label: 'Messages',           path: '/chat',                                     icon: <MessageCircle size={18} /> },
+  { label: 'Notifications',      path: '/notifications',                            icon: <Bell size={18} /> },
+  { label: 'Profile',            path: '/profile',                                  icon: <User size={18} /> },
 ]
 
 const NGO_NAV: NavItem[] = [

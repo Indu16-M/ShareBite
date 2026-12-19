@@ -9,3 +9,4 @@ from app.models.report import Report
 from app.models.ai_recommendation import AIRecommendation
 from app.models.admin_log import AdminLog
 from app.models.otp import OTPCode
+from app.models.chat import ChatRoom, ChatMessage

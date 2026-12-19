@@ -7,6 +7,7 @@ import 'screens/shared/onboarding_screen.dart';
 import 'screens/shared/home_screen.dart';
 import 'screens/shared/notifications_screen.dart';
 import 'screens/shared/profile_screen.dart';
+import 'screens/shared/chat_rooms_screen.dart';
 import 'screens/auth/login_screen.dart';
 import 'screens/auth/register_screen.dart';
 import 'screens/donor/donor_dashboard_screen.dart';
@@ -178,6 +179,7 @@ class _MainAppState extends State<_MainApp> {
     return [
       _Tab('Home',          Icons.home_outlined,          roleDash),
       _Tab('Browse',        Icons.search,                 const HomeScreen()),
+      _Tab('Messages',       Icons.chat_bubble_outline,    const ChatRoomsScreen()),
       _Tab('Notifications', Icons.notifications_outlined, const NotificationsScreen()),
       _Tab('Profile',       Icons.person_outlined,        const ProfileScreen()),
     ];

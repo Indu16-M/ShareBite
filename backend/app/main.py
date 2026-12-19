@@ -16,7 +16,7 @@ from app.models import (
 from app.core.database import Base
 from app.api.routes import (
     auth, users, food, requests, volunteers,
-    organizations, notifications, recommendations, admin, reports, tracking,
+    organizations, notifications, recommendations, admin, reports, tracking, chat,
 )
 
 logger = logging.getLogger(__name__)
@@ -81,6 +81,7 @@ app.include_router(recommendations.router, prefix="/api/v1")
 app.include_router(admin.router, prefix="/api/v1")
 app.include_router(reports.router, prefix="/api/v1")
 app.include_router(tracking.router, prefix="/api/v1")
+app.include_router(chat.router, prefix="/api/v1")
 
 
 @app.get("/", tags=["Health"])
